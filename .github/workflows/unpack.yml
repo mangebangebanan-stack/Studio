@@ -1,1 +1,27 @@
+yaml
+name: Unpack Zip
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
 
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and clean up
+        run: |
+          if [ -f studio-ipad.zip ]; then
+            unzip -o studio-ipad.zip
+            rm studio-ipad.zip
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add -A
+            git commit -m "Unpack studio-ipad.zip"
+            git push
+          fi
